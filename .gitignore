@@ -1,0 +1,16 @@
+# Upstream repos, if cloned alongside this one during setup
+lora_gateway/
+chirpstack-concentratord/
+chirpstack-udp-forwarder/
+
+# Build artifacts
+*.o
+*.a
+target/
+
+# OS junk
+.DS_Store
+
+# Never commit real device config — only the *.example templates belong here
+config/concentratord.toml
+config/chirpstack-udp-forwarder.toml

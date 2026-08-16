@@ -1,0 +1,44 @@
+# chirpstack-concentratord-sx1301 config — copy to
+# /etc/chirpstack-concentratord/concentratord.toml and edit the values marked CHANGE ME.
+#
+# Full reference: run `chirpstack-concentratord-sx1301 configfile` on your own build for
+# the complete, current template with every available option.
+
+[concentratord]
+  log_level = "INFO"
+
+[gateway]
+  lorawan_public = true
+  region = "EU868"                          # CHANGE ME — match your deployment region
+  model = "pi_supply_lora_gateway_hat"       # matches the Nebra HAT's underlying design
+  gateway_id = "0000000000000000"            # CHANGE ME — see docs/SETUP.md#deriving-a-gateway-eui
+  antenna_gain = 2
+
+  # Overrides for this specific board's SPI/GPIO wiring — verify against your own
+  # hardware with `gpioinfo`, don't assume these match.
+  com_dev_path = "/dev/spidev1.0"
+  sx1301_reset_chip = "/dev/gpiochip4"       # CHANGE ME if your GPIO bank differs
+  sx1301_reset_pin = 22                      # CHANGE ME if your GPIO bank differs
+
+  # Standard TTN 8-channel EU868 plan — replace this whole block for other regions.
+  [gateway.concentrator]
+    multi_sf_channels = [
+      868100000,
+      868300000,
+      868500000,
+      867100000,
+      867300000,
+      867500000,
+      867700000,
+      867900000,
+    ]
+
+    [gateway.concentrator.lora_std]
+      frequency = 868300000
+      bandwidth = 250000
+      spreading_factor = 7
+
+    [gateway.concentrator.fsk]
+      frequency = 868800000
+      bandwidth = 125000
+      datarate = 50000

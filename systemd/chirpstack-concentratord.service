@@ -1,0 +1,14 @@
+[Unit]
+Description=ChirpStack Concentratord (SX1301)
+Requires=lora-power-en.service
+After=lora-power-en.service network.target
+
+[Service]
+Type=simple
+ExecStartPre=/bin/sleep 2
+ExecStart=/usr/local/bin/chirpstack-concentratord-sx1301 -c /etc/chirpstack-concentratord/concentratord.toml
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

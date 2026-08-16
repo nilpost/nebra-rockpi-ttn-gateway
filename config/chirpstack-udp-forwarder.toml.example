@@ -1,0 +1,25 @@
+# chirpstack-udp-forwarder config — copy to
+# /etc/chirpstack-udp-forwarder/chirpstack-udp-forwarder.toml and edit the server address.
+
+[udp_forwarder]
+  log_level = "INFO"
+  log_to_syslog = false
+  metrics_bind = ""
+
+  [[udp_forwarder.servers]]
+    # CHANGE ME — the TTN cluster matching your region:
+    #   eu1.cloud.thethings.network  (Europe)
+    #   nam1.cloud.thethings.network (North America)
+    #   au1.cloud.thethings.network  (Asia-Pacific)
+    server = "eu1.cloud.thethings.network:1700"
+    keepalive_interval_secs = 10
+    keepalive_max_failures = 12
+    forward_crc_ok = true
+    forward_crc_invalid = false
+    forward_crc_missing = false
+
+# Must match concentratord's [concentratord.api] bind addresses — the defaults below work
+# out of the box if you didn't override them in concentratord.toml.
+[concentratord]
+  event_url = "ipc:///tmp/concentratord_event"
+  command_url = "ipc:///tmp/concentratord_command"

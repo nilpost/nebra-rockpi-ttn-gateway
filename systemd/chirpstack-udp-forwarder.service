@@ -1,0 +1,14 @@
+[Unit]
+Description=ChirpStack UDP Forwarder (to TTN)
+Requires=chirpstack-concentratord.service
+After=chirpstack-concentratord.service
+
+[Service]
+Type=simple
+ExecStartPre=/bin/sleep 1
+ExecStart=/usr/local/bin/chirpstack-udp-forwarder -c /etc/chirpstack-udp-forwarder/chirpstack-udp-forwarder.toml
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

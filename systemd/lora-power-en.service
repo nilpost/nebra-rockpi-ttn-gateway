@@ -1,0 +1,13 @@
+[Unit]
+Description=Hold LoRa concentrator POWER_EN GPIO high
+Before=chirpstack-concentratord.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# CHANGE ME if your GPIO chip/line differs from this build's gpiochip4 line 3
+ExecStart=/usr/bin/gpioset -c gpiochip4 -C lora-power-en -z 3=1
+ExecStop=/usr/bin/gpioset -c gpiochip4 -C lora-power-en 3=0
+
+[Install]
+WantedBy=multi-user.target
